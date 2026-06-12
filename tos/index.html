@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — AniTech</title>
+<meta name="description" content="AniTech Terms of Service">
+<meta name="theme-color" content="#020408">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #00d4ff;
+    --purple: #8b5cf6;
+    --cyan: #06ffd0;
+    --pink: #f472b6;
+    --dark: #020408;
+    --dark2: #040c14;
+    --dark3: #071220;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+
+  #bg-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  #progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 2px; background: linear-gradient(90deg, var(--blue), var(--purple), var(--cyan));
+    z-index: 1000; width: 0%;
+    box-shadow: 0 0 10px var(--cyan);
+    transition: width 0.1s;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 1rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(2,4,8,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .nav-back {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; font-family: 'JetBrains Mono', monospace;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--cyan); }
+  .nav-back svg { transition: transform 0.2s; }
+  .nav-back:hover svg { transform: translateX(-3px); }
+
+  main {
+    position: relative; z-index: 1;
+    max-width: 780px; margin: 0 auto;
+    padding: 9rem 3rem 6rem;
+  }
+
+  .page-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--cyan);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .page-eyebrow::before {
+    content: ''; width: 30px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan));
+  }
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800; line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .page-title .grad {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--cyan) 50%, var(--purple) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .page-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--muted);
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .doc-section { margin-bottom: 2.5rem; }
+  .doc-section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.85rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .doc-section-title::before {
+    content: '//';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; color: var(--cyan);
+  }
+  .doc-section p {
+    color: var(--muted);
+    font-size: 0.95rem; line-height: 1.75;
+    margin-bottom: 0.75rem;
+  }
+  .doc-section ul {
+    list-style: none;
+    margin: 0.5rem 0 0.75rem 0;
+  }
+  .doc-section ul li {
+    color: var(--muted);
+    font-size: 0.95rem; line-height: 1.75;
+    padding: 0.3rem 0 0.3rem 1.25rem;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .doc-section ul li:last-child { border-bottom: none; }
+  .doc-section ul li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .doc-highlight {
+    background: rgba(0,212,255,0.04);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.7;
+  }
+  .doc-highlight strong { color: var(--text); }
+
+  .doc-warn {
+    background: rgba(244,114,182,0.04);
+    border: 1px solid rgba(244,114,182,0.2);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .doc-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+    margin: 2rem 0;
+  }
+
+  footer {
+    position: relative; z-index: 1;
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.75rem;
+    display: block;
+    text-decoration: none;
+  }
+  .footer-legal {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .footer-legal-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-legal-link:hover { color: var(--cyan); }
+  .footer-legal-link.active { color: var(--cyan); }
+  .footer-legal-sep { font-size: 0.7rem; color: rgba(100,116,139,0.4); }
+  .footer-bottom {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: rgba(100,116,139,0.5);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.5rem; }
+    main { padding: 8rem 1.5rem 4rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+  <a href="/" class="nav-logo">AniTech</a>
+  <a href="/" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Back to Home
+  </a>
+</nav>
+
+<main>
+  <div class="page-eyebrow">Legal</div>
+  <h1 class="page-title"><span class="grad">Terms of</span><br>Service</h1>
+  <p class="page-meta">Last updated: June 12, 2026 &nbsp;·&nbsp; Effective immediately</p>
+
+  <!-- 1. Acceptance of Terms -->
+  <div class="doc-section">
+    <div class="doc-section-title">1. Acceptance of Terms</div>
+    <p>By accessing or using AniTech ("the Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree, do not use the Service.</p>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 2. Description of Service -->
+  <div class="doc-section">
+    <div class="doc-section-title">2. Description of Service</div>
+    <p>AniTech is a media aggregation platform that provides access to third-party anime, manga, and light novel content through user-installed plugins and scrapers. The Service does not host, store, or distribute any copyrighted content itself. All content is provided by third-party sources accessed via community-developed plugins.</p>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 3. Eligibility -->
+  <div class="doc-section">
+    <div class="doc-section-title">3. Eligibility</div>
+    <p>You must be at least 13 years old to use the Service. If you are between 13 and 18, you must have parental consent. By using the Service, you represent that you meet these requirements.</p>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 4. User Accounts -->
+  <div class="doc-section">
+    <div class="doc-section-title">4. User Accounts</div>
+    <ul>
+      <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
+      <li>You must provide accurate, current, and complete information during registration.</li>
+      <li>You are solely responsible for all activity under your account.</li>
+      <li>We reserve the right to suspend or terminate accounts that violate these Terms.</li>
+    </ul>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 5. Acceptable Use -->
+  <div class="doc-section">
+    <div class="doc-section-title">5. Acceptable Use</div>
+    <p>You agree <strong style="color:var(--text)">NOT</strong> to:</p>
+    <ul>
+      <li>Use the Service for any illegal purpose or in violation of any applicable laws.</li>
+      <li>Distribute malware, viruses, or any malicious code through the Service.</li>
+      <li>Attempt to gain unauthorized access to the Service, user accounts, or connected systems.</li>
+      <li>Use the Service to infringe upon the intellectual property rights of others.</li>
+      <li>Scrape, crawl, or otherwise systematically extract data from the Service without written permission.</li>
+      <li>Modify, reverse-engineer, or create derivative works of the Service's core software.</li>
+    </ul>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 6. Third-Party Content and Plugins -->
+  <div class="doc-section">
+    <div class="doc-section-title">6. Third-Party Content &amp; Plugins</div>
+    <p>AniTech provides a plugin runtime that allows third-party developers to create content sources. The core team does not endorse, verify, or guarantee any third-party plugin.</p>
+    <p>All content accessed through plugins is provided by third parties. We do not control, host, or store any media files. Plugin developers are independent and not affiliated with AniTech unless expressly stated.</p>
+    <div class="doc-warn">
+      Use of third-party plugins is at your own risk. We are not responsible for any damage or loss caused by third-party plugins.
+    </div>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 7. Intellectual Property -->
+  <div class="doc-section">
+    <div class="doc-section-title">7. Intellectual Property</div>
+    <ul>
+      <li>The AniTech name, logo, and core software are owned by the AniTech project and its contributors.</li>
+      <li>Plugins and their code are owned by their respective developers.</li>
+      <li>Media content accessed through the Service is owned by its respective copyright holders.</li>
+      <li>You may not use the AniTech branding without prior written consent.</li>
+    </ul>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 8. Copyright Policy (DMCA) -->
+  <div class="doc-section">
+    <div class="doc-section-title">8. Copyright Policy (DMCA)</div>
+    <p>AniTech respects intellectual property rights and expects users to do the same. As a platform that does not host content, DMCA takedown requests should be directed to the respective content hosts and plugin developers.</p>
+    <div class="doc-highlight">
+      <strong>To report an infringement:</strong> Contact us at the email below with your contact information, identification of the copyrighted work, a description of the alleged infringement, and a statement of good faith belief.
+    </div>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 9. Disclaimer of Warranties -->
+  <div class="doc-section">
+    <div class="doc-section-title">9. Disclaimer of Warranties</div>
+    <div class="doc-warn">
+      THE SERVICE IS PROVIDED <strong>"AS IS"</strong> WITHOUT ANY WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+    </div>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 10. Limitation of Liability -->
+  <div class="doc-section">
+    <div class="doc-section-title">10. Limitation of Liability</div>
+    <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, ANITECH AND ITS CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE SERVICE.</p>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 11. Termination -->
+  <div class="doc-section">
+    <div class="doc-section-title">11. Termination</div>
+    <p>We reserve the right to modify, suspend, or discontinue the Service (or any part thereof) at any time without notice. We may terminate your access for violation of these Terms.</p>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 12. Changes to Terms -->
+  <div class="doc-section">
+    <div class="doc-section-title">12. Changes to Terms</div>
+    <p>We may update these Terms at any time. Continued use after changes constitutes acceptance. We will notify users of material changes via the Service or email.</p>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 13. Governing Law -->
+  <div class="doc-section">
+    <div class="doc-section-title">13. Governing Law</div>
+    <p>These Terms shall be governed by the laws of the jurisdiction of the Service operator, without regard to conflict of law principles.</p>
+  </div>
+
+  <div class="doc-divider"></div>
+
+  <!-- 14. Contact -->
+  <div class="doc-section">
+    <div class="doc-section-title">14. Contact</div>
+    <p>For questions about these Terms, reach out via <a href="https://github.com/SenkuDevX" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:none;">GitHub</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <a href="/" class="footer-logo">AniTech</a>
+  <div class="footer-legal">
+    <a href="/tos" class="footer-legal-link active">Terms of Service</a>
+    <span class="footer-legal-sep">·</span>
+    <a href="/privacy" class="footer-legal-link">Privacy Policy</a>
+    <span class="footer-legal-sep">·</span>
+    <a href="/license" class="footer-legal-link">MIT License</a>
+  </div>
+  <div class="footer-bottom">© 2026 AniTech · Open Source · MIT License · Made with chaos and caffeine</div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const pct = (scrollY / (document.body.scrollHeight - innerHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = innerWidth; canvas.height = innerHeight;
+window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; });
+
+const particles = [];
+for (let i = 0; i < 50; i++) {
+  particles.push({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+    r: Math.random() * 1.5 + 0.5,
+    color: ['rgba(0,212,255,', 'rgba(139,92,246,', 'rgba(6,255,208,'][Math.floor(Math.random() * 3)],
+    alpha: Math.random() * 0.3 + 0.05
+  });
+}
+function drawGrid() {
+  ctx.strokeStyle = 'rgba(0,212,255,0.02)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < canvas.width; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+}
+function animCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawGrid();
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.alpha + ')';
+    ctx.fill();
+  });
+  requestAnimationFrame(animCanvas);
+}
+animCanvas();
+</script>
+</body>
+</html>

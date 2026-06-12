@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AniTech — The Future of Anime Technology</title>
+<meta name="description" content="A next-generation anime ecosystem powered by AI, automation, streaming innovation, and futuristic tooling.">
+<!-- GitHub Pages / Open Graph -->
+<meta property="og:title" content="AniTech — The Future of Anime Technology">
+<meta property="og:description" content="A next-generation anime ecosystem powered by AI, automation, streaming innovation, and futuristic tooling.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020408">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #00d4ff;
+    --purple: #8b5cf6;
+    --cyan: #06ffd0;
+    --pink: #f472b6;
+    --dark: #020408;
+    --dark2: #040c14;
+    --dark3: #071220;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--cyan);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s ease;
+    box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan);
+    mix-blend-mode: screen;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(6,255,208,0.4);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+  }
+
+  /* SCROLL PROGRESS */
+  #progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 2px; background: linear-gradient(90deg, var(--blue), var(--purple), var(--cyan));
+    z-index: 1000; width: 0%; transition: width 0.1s;
+    box-shadow: 0 0 10px var(--cyan);
+  }
+
+  /* LOADING SCREEN */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--dark);
+    z-index: 9000;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.6s ease;
+  }
+  #loader.fade-out { opacity: 0; pointer-events: none; }
+  .loader-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+    animation: pulse-glow 1s ease infinite alternate;
+  }
+  .loader-bar-wrap {
+    width: 200px; height: 2px;
+    background: var(--glass-border); border-radius: 2px; overflow: hidden;
+  }
+  .loader-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    animation: load-fill 1.8s ease forwards;
+    box-shadow: 0 0 10px var(--cyan);
+  }
+  @keyframes load-fill { from { width: 0% } to { width: 100% } }
+  @keyframes pulse-glow {
+    from { text-shadow: 0 0 20px var(--blue); }
+    to { text-shadow: 0 0 60px var(--cyan), 0 0 100px var(--blue); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 1rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(2,4,8,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s;
+    font-family: 'Outfit', sans-serif;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    padding: 0.5rem 1.25rem;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border: none; border-radius: 8px;
+    color: white; font-weight: 600; font-size: 0.875rem;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(0,212,255,0.5); }
+
+  /* CANVAS BACKGROUND */
+  #bg-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+  }
+  .hero-left { flex: 1; max-width: 620px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 1rem;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 100px;
+    font-size: 0.75rem; color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--cyan); border-radius: 50%;
+    animation: blink 1.5s ease infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: 0 } }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    animation: fade-up 0.7s 0.1s ease both;
+  }
+  .hero-title .grad {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--cyan) 40%, var(--purple) 80%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: grad-shift 4s ease infinite;
+  }
+  @keyframes grad-shift {
+    0% { background-position: 0% 50% }
+    50% { background-position: 100% 50% }
+    100% { background-position: 0% 50% }
+  }
+  .hero-subtitle {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.7s 0.2s ease both;
+  }
+  .hero-desc {
+    font-size: 1rem; color: var(--muted);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 2.5rem;
+    animation: fade-up 0.7s 0.3s ease both;
+  }
+  .hero-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fade-up 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    padding: 0.75rem 1.75rem;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border: none; border-radius: 10px;
+    color: white; font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(0,212,255,0.3), 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(0,212,255,0.5), 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .btn-secondary {
+    padding: 0.75rem 1.75rem;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 10px; color: var(--text);
+    font-weight: 500; font-size: 0.95rem;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    transition: all 0.3s; text-decoration: none;
+    display: inline-block;
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover {
+    border-color: var(--cyan); color: var(--cyan);
+    box-shadow: 0 0 20px rgba(6,255,208,0.2);
+  }
+  .btn-ghost {
+    padding: 0.75rem 1.75rem;
+    background: transparent; border: 1px solid var(--glass-border);
+    border-radius: 10px; color: var(--muted);
+    font-weight: 500; font-size: 0.95rem;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    transition: all 0.3s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-ghost:hover { border-color: var(--muted); color: var(--text); }
+
+  /* HERO RIGHT - MOCKUP */
+  .hero-right {
+    flex: 1; display: flex; align-items: center;
+    justify-content: center; position: relative;
+    animation: fade-up 0.8s 0.5s ease both;
+    min-height: 500px;
+  }
+  .mockup-wrap {
+    position: relative; width: 100%; max-width: 560px;
+    perspective: 1000px;
+  }
+  .mockup-main {
+    background: var(--dark2);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,212,255,0.15), 0 40px 80px rgba(0,0,0,0.6);
+  }
+  .mockup-bar {
+    background: rgba(255,255,255,0.04);
+    padding: 0.6rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+  .mockup-content {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #040c14, #071220);
+    min-height: 300px;
+  }
+  .stream-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+  }
+  .stream-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--cyan);
+  }
+  .stream-badge {
+    display: flex; align-items: center; gap: 0.3rem;
+    background: rgba(6,255,208,0.1);
+    border: 1px solid rgba(6,255,208,0.3);
+    padding: 0.2rem 0.6rem; border-radius: 100px;
+    font-size: 0.65rem; color: var(--cyan);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stream-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .anime-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .anime-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0,212,255,0.2);
+  }
+  .anime-thumb {
+    height: 70px;
+    position: relative; overflow: hidden;
+  }
+  .anime-thumb-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .anime-info { padding: 0.4rem 0.5rem; }
+  .anime-name {
+    font-size: 0.6rem; color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .anime-ep { font-size: 0.55rem; color: var(--muted); margin-top: 0.15rem; }
+  .progress-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.3rem; }
+  .prog { flex: 1; height: 2px; background: var(--glass-border); border-radius: 2px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+  }
+  .stat-chip {
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 8px; padding: 0.5rem;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.55rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* Floating windows */
+  .float-win {
+    position: absolute;
+    background: var(--dark2);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.75rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: float-bob 3s ease-in-out infinite;
+  }
+  .float-win:nth-child(2) { animation-delay: 1s; }
+  .float-win:nth-child(3) { animation-delay: 2s; }
+  @keyframes float-bob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .fw-terminal {
+    top: -40px; right: -60px;
+    width: 220px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    z-index: 2;
+  }
+  .fw-ai {
+    bottom: -30px; left: -50px;
+    width: 200px;
+    z-index: 2;
+  }
+  .fw-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; color: var(--cyan);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .fw-title::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--cyan); border-radius: 50%;
+  }
+  .term-line { color: var(--muted); margin-bottom: 0.15rem; }
+  .term-line.success { color: var(--cyan); }
+  .term-line.warn { color: var(--pink); }
+  .cursor-blink {
+    display: inline-block; width: 6px; height: 10px;
+    background: var(--cyan); margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+  }
+
+  /* AI CARD */
+  .ai-score-wrap { display: flex; align-items: center; gap: 0.75rem; }
+  .ai-score-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: conic-gradient(var(--cyan) 0deg 306deg, var(--glass-border) 306deg 360deg);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .ai-score-inner {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--dark2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 0.6rem; font-weight: 700;
+    color: var(--cyan);
+  }
+  .ai-rec-title { font-size: 0.7rem; color: var(--text); margin-bottom: 0.25rem; }
+  .ai-rec-sub { font-size: 0.6rem; color: var(--muted); }
+  .ai-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  .ai-tag {
+    padding: 0.15rem 0.4rem; border-radius: 4px;
+    font-size: 0.55rem;
+    background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3);
+    color: #c4b5fd;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* SECTION HEADERS */
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--cyan);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; flex: 0 0 30px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan));
+  }
+  .section-eyebrow::after {
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-title .highlight {
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-desc { color: var(--muted); font-size: 1.05rem; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+  /* VIDEO SECTION */
+  #video-section {
+    padding: 6rem 3rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .video-wrap {
+    position: relative;
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 100px rgba(0,212,255,0.1), 0 40px 80px rgba(0,0,0,0.5);
+  }
+  .video-inner {
+    background: #000;
+    min-height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  #mainVideo {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+    object-fit: cover;
+    display: block;
+  }
+  .video-hud-tl {
+    position: absolute; top: 1rem; left: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; color: rgba(0,212,255,0.7);
+    z-index: 4; pointer-events: none;
+    animation: blink 1.5s ease infinite;
+  }
+  .video-hud-tr {
+    position: absolute; top: 1rem; right: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; color: rgba(0,212,255,0.7);
+    z-index: 4; pointer-events: none;
+  }
+  .video-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(4,12,20,0.9), rgba(7,18,32,0.9));
+    z-index: 3;
+    transition: opacity 0.4s ease;
+    gap: 0.5rem;
+  }
+  .video-overlay.hidden { opacity: 0; pointer-events: none; }
+  .video-overlay-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 0.1rem;
+  }
+  .video-overlay-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+  .video-glow {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+    animation: pulse-glow-2 3s ease infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse-glow-2 {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+  }
+  .play-btn {
+    position: relative; z-index: 2;
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border-radius: 50%; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 0 40px rgba(0,212,255,0.4);
+  }
+  .play-btn:hover { transform: scale(1.1); box-shadow: 0 0 60px rgba(0,212,255,0.6); }
+  .play-btn svg { fill: white; margin-left: 4px; }
+  .video-caption {
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid var(--glass-border);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .video-caption-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--muted);
+  }
+  .video-tags { display: flex; gap: 0.5rem; }
+  .vtag {
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    font-size: 0.65rem;
+    background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);
+    color: var(--cyan); font-family: 'JetBrains Mono', monospace;
+  }
+  .video-scanline {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+    pointer-events: none; z-index: 5;
+  }
+
+  /* GALLERY IMAGES */
+  .gallery-card {
+    position: relative;
+  }
+  .gallery-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    position: absolute; inset: 0;
+    border-radius: 16px;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .gallery-card:hover .gallery-img { transform: scale(1.04); }
+  .gallery-fallback {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+    flex-direction: column;
+  }
+  .gallery-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(0deg, rgba(2,4,8,0.9) 0%, transparent 100%);
+    z-index: 2;
+    display: flex; flex-direction: column; gap: 0.2rem;
+    border-radius: 0 0 16px 16px;
+  }
+  .gallery-label .gc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; color: var(--cyan);
+    letter-spacing: 0.1em;
+  }
+  .gallery-label .gc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem; font-weight: 700; color: var(--text);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    padding: 3rem;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .stat-desc { font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* FEATURES */
+  #features {
+    padding: 6rem 3rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 1.25rem;
+  }
+  .bento-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .bento-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,212,255,0.05) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .bento-card:hover::before { opacity: 1; }
+  .bento-card:hover {
+    border-color: rgba(0,212,255,0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(0,212,255,0.1), 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .bento-card.span2 { grid-column: span 2; }
+  .bento-card.span2v { grid-row: span 2; }
+  .bento-icon {
+    font-size: 1.75rem; margin-bottom: 0.75rem;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(0,212,255,0.4));
+  }
+  .bento-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .bento-desc { font-size: 0.825rem; color: var(--muted); line-height: 1.6; }
+  .bento-tag {
+    margin-top: 0.75rem;
+    display: inline-block;
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tag-blue { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); color: var(--blue); }
+  .tag-purple { background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.2); color: #c4b5fd; }
+  .tag-cyan { background: rgba(6,255,208,0.1); border: 1px solid rgba(6,255,208,0.2); color: var(--cyan); }
+  .tag-pink { background: rgba(244,114,182,0.1); border: 1px solid rgba(244,114,182,0.2); color: var(--pink); }
+  .bento-large-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-top: 0.5rem;
+  }
+
+  /* HOW IT WORKS */
+  #how-it-works {
+    padding: 6rem 3rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--blue), var(--purple), var(--cyan), transparent);
+  }
+  .timeline-step {
+    position: relative; padding: 0 0 3rem 2rem;
+    animation: fade-up 0.6s ease both;
+  }
+  .timeline-step:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -1.4rem; top: 0;
+    width: 18px; height: 18px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--blue);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-dot-inner {
+    width: 6px; height: 6px;
+    background: var(--dark); border-radius: 50%;
+  }
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--cyan);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .step-desc { color: var(--muted); line-height: 1.7; }
+  .step-cmd-wrap {
+    margin-top: 1.5rem;
+    display: flex; align-items: center;
+    background: #010d12;
+    border: 1px solid rgba(0,212,255,0.35);
+    border-radius: 14px;
+    overflow: hidden;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(0,212,255,0.12), 0 0 80px rgba(0,212,255,0.05), inset 0 1px 0 rgba(0,212,255,0.1);
+  }
+  .step-cmd-prompt {
+    padding: 1rem 1.1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem; color: rgba(0,212,255,0.45);
+    border-right: 1px solid rgba(0,212,255,0.15);
+    user-select: none; white-space: nowrap;
+    background: rgba(0,212,255,0.04);
+  }
+  .step-cmd-text {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem; color: var(--cyan);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    letter-spacing: 0.02em;
+  }
+  .step-cmd-copy {
+    padding: 1rem 1.4rem;
+    background: rgba(0,212,255,0.08);
+    border: none; border-left: 1px solid rgba(0,212,255,0.15);
+    color: var(--cyan); cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s; white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .step-cmd-copy:hover { background: rgba(0,212,255,0.2); color: #fff; }
+
+  /* TERMINAL SECTION */
+  #terminal-section {
+    padding: 6rem 3rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .terminal-window {
+    background: #010a0d;
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 0 100px rgba(0,212,255,0.1), 0 40px 80px rgba(0,0,0,0.6);
+  }
+  .terminal-header {
+    background: rgba(255,255,255,0.04);
+    padding: 0.75rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(0,212,255,0.1);
+  }
+  .terminal-dots { display: flex; gap: 0.5rem; }
+  .terminal-title-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--muted);
+  }
+  .copy-btn {
+    background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px; padding: 0.25rem 0.75rem;
+    color: var(--cyan); font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: rgba(0,212,255,0.2); }
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    min-height: 280px;
+  }
+  .t-prompt { color: var(--cyan); }
+  .t-cmd { color: var(--text); }
+  .t-out { color: var(--muted); display: block; margin: 0.1rem 0; }
+  .t-success { color: #4ade80; }
+  .t-warn { color: var(--pink); }
+  .t-blue { color: var(--blue); }
+  .t-line { margin: 0.15rem 0; }
+  .big-cmd {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 10px; padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+  }
+  .big-cmd-text { color: var(--cyan); }
+  .platform-tabs {
+    display: flex; gap: 0.75rem; margin-top: 1.5rem;
+    justify-content: center;
+  }
+  .platform-tab {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 8px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .platform-tab.active {
+    border-color: var(--cyan); color: var(--cyan);
+    background: rgba(0,212,255,0.05);
+  }
+  .platform-tab:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* GALLERY */
+  #gallery {
+    padding: 6rem 3rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .gallery-card {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: var(--dark2);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    aspect-ratio: 16/10;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .gallery-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 60px rgba(0,212,255,0.15), 0 30px 60px rgba(0,0,0,0.4);
+    border-color: rgba(0,212,255,0.3);
+  }
+  .gallery-card.large { grid-column: span 2; }
+  .gc-inner {
+    width: 100%; height: 100%;
+    padding: 1.5rem;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .gc-bg {
+    position: absolute; inset: 0;
+    opacity: 0.4;
+  }
+  .gc-content { position: relative; z-index: 1; }
+  .gc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; color: var(--cyan);
+    letter-spacing: 0.1em; margin-bottom: 0.5rem;
+  }
+  .gc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+  }
+
+  /* DISCLAIMER */
+  #disclaimer {
+    padding: 4rem 3rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .disclaimer-card {
+    background: rgba(255,60,60,0.03);
+    border: 1px solid rgba(255,100,100,0.15);
+    border-radius: 16px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .disclaimer-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,100,100,0.5), transparent);
+  }
+  .disc-header {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .disc-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,100,100,0.1);
+    border: 1px solid rgba(255,100,100,0.2);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .disc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: #f87171;
+    letter-spacing: 0.1em;
+  }
+  .disc-items { list-style: none; }
+  .disc-items li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.875rem; color: var(--muted);
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    line-height: 1.6;
+  }
+  .disc-items li:last-child { border-bottom: none; }
+  .disc-items li::before {
+    content: '//';
+    color: rgba(255,100,100,0.5);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; flex-shrink: 0; margin-top: 0.1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 5rem 3rem 3rem;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    position: relative;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+  }
+  .heart {
+    color: var(--pink);
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.3); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+  }
+  .footer-by {
+    font-size: 1.1rem; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.875rem; color: var(--muted);
+    max-width: 400px; margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .footer-links { display: flex; justify-content: center; gap: 1rem; }
+  .footer-link {
+    width: 40px; height: 40px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); text-decoration: none;
+    transition: all 0.3s; font-size: 1.1rem;
+  }
+  .footer-link:hover {
+    border-color: var(--cyan); color: var(--cyan);
+    box-shadow: 0 0 20px rgba(6,255,208,0.2);
+    transform: translateY(-2px);
+  }
+  .footer-bottom {
+    margin-top: 3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: rgba(100,116,139,0.5);
+  }
+
+  /* GLOW DIVIDER */
+  .glow-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), var(--purple), var(--cyan), transparent);
+    margin: 0;
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    #hero { flex-direction: column; padding: 7rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .bento-grid { grid-template-columns: repeat(2, 1fr); }
+    .bento-card.span2 { grid-column: span 1; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-card.large { grid-column: span 1; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    section { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+    .platform-tabs { flex-wrap: wrap; }
+  }
+
+  .footer-legal {
+    margin-top: 1.25rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .footer-legal-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-legal-link:hover { color: var(--cyan); }
+  .footer-legal-sep {
+    font-size: 0.7rem; color: rgba(100,116,139,0.4);
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">AniTech</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">AniTech</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#terminal-section">Install</a>
+    <a href="#gallery">Gallery</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('terminal-section').scrollIntoView({behavior:'smooth'})">Download Now</button>
+</nav>
+
+<!-- CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">v1.0 · Now Available · Open Source</div>
+    <h1 class="hero-title">
+      <span class="grad">AniTech</span>
+    </h1>
+    <p class="hero-subtitle">The Future of Anime Technology.</p>
+    <p class="hero-desc">A next-generation anime ecosystem powered by AI, automation, streaming innovation, and futuristic tooling.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('terminal-section').scrollIntoView({behavior:'smooth'})">Download Now</button>
+      <a href="#features" class="btn-secondary">Explore Features</a>
+      <a href="https://github.com/SenkuDevX" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="mockup-wrap">
+      <!-- Floating terminal window -->
+      <div class="float-win fw-terminal">
+        <div class="fw-title">Terminal</div>
+        <div class="term-line">$ anitech --start</div>
+        <div class="term-line success">✓ Engine initialized</div>
+        <div class="term-line success">✓ AI model loaded</div>
+        <div class="term-line success">✓ Sources connected</div>
+        <div class="term-line">Fetching library...<span class="cursor-blink"></span></div>
+      </div>
+
+      <!-- Main mockup -->
+      <div class="mockup-main">
+        <div class="mockup-bar">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span style="flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted)">AniTech — Streaming Dashboard</span>
+        </div>
+        <div class="mockup-content">
+          <div class="stream-header">
+            <div class="stream-title">MY LIBRARY</div>
+            <div class="stream-badge"><span style="width:5px;height:5px;background:var(--cyan);border-radius:50%;display:inline-block;"></span> LIVE</div>
+          </div>
+          <div class="stream-grid">
+            <div class="anime-card">
+              <div class="anime-thumb"><div class="anime-thumb-bg" style="background:linear-gradient(135deg,#1a0533,#0d1b3e)">⚔️</div></div>
+              <div class="anime-info">
+                <div class="anime-name">Attack on Titan</div>
+                <div class="anime-ep">EP 87 · Final</div>
+                <div class="progress-row"><div class="prog"><div class="prog-fill" style="width:92%"></div></div></div>
+              </div>
+            </div>
+            <div class="anime-card">
+              <div class="anime-thumb"><div class="anime-thumb-bg" style="background:linear-gradient(135deg,#0d2137,#1a0d37)">🌊</div></div>
+              <div class="anime-info">
+                <div class="anime-name">Demon Slayer</div>
+                <div class="anime-ep">EP 44 · S4</div>
+                <div class="progress-row"><div class="prog"><div class="prog-fill" style="width:55%"></div></div></div>
+              </div>
+            </div>
+            <div class="anime-card">
+              <div class="anime-thumb"><div class="anime-thumb-bg" style="background:linear-gradient(135deg,#1a1a0d,#0d2a1a)">💥</div></div>
+              <div class="anime-info">
+                <div class="anime-name">Jujutsu Kaisen</div>
+                <div class="anime-ep">EP 23 · S3</div>
+                <div class="progress-row"><div class="prog"><div class="prog-fill" style="width:30%"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-chip"><div class="stat-val">247</div><div class="stat-label">ANIME</div></div>
+            <div class="stat-chip"><div class="stat-val">4K</div><div class="stat-label">QUALITY</div></div>
+            <div class="stat-chip"><div class="stat-val">AI</div><div class="stat-label">SMART</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating AI card -->
+      <div class="float-win fw-ai">
+        <div class="fw-title">AI Recommendation</div>
+        <div class="ai-score-wrap">
+          <div class="ai-score-circle"><div class="ai-score-inner">85%</div></div>
+          <div>
+            <div class="ai-rec-title">Vinland Saga S2</div>
+            <div class="ai-rec-sub">Based on your taste profile</div>
+            <div class="ai-tags">
+              <span class="ai-tag">action</span>
+              <span class="ai-tag">drama</span>
+              <span class="ai-tag">10/10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- VIDEO SECTION -->
+<div id="video-section" class="reveal">
+  <div class="section-header">
+    <div class="section-eyebrow">Demo</div>
+    <h2 class="section-title">See AniTech <span class="highlight">in Action</span></h2>
+    <p class="section-desc">Watch how AniTech transforms your anime experience with blazing-fast performance and AI-driven intelligence.</p>
+  </div>
+  <div class="video-wrap">
+    <div class="video-inner" id="videoContainer">
+      <div class="video-scanline"></div>
+      <!-- HUD overlays -->
+      <div class="video-hud-tl">REC ● LIVE</div>
+      <div class="video-hud-tr">4K · HDR · 60fps</div>
+      <!-- Real video from GitHub repo -->
+      <video
+        id="mainVideo"
+        preload="metadata"
+        playsinline
+        src="https://raw.githubusercontent.com/SenkuDevX/AniTech/main/assets/demo.mp4"
+      ></video>
+      <!-- Custom play overlay (shown before play) -->
+      <div class="video-overlay" id="videoOverlay">
+        <div class="video-overlay-title">AniTech v1.0 Showcase</div>
+        <div class="video-overlay-sub">Full demo · AI features · Streaming engine</div>
+        <button class="play-btn" id="playBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="video-caption">
+      <span class="video-caption-text">demo.mp4 · assets/demo.mp4 in repo</span>
+      <div class="video-tags">
+        <span class="vtag">AI Recs</span>
+        <span class="vtag">Streaming</span>
+        <span class="vtag">Terminal</span>
+        <span class="vtag">Multi-source</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Features</div>
+    <h2 class="section-title">Everything You <span class="highlight">Need</span></h2>
+    <p class="section-desc">14 powerful features engineered for the ultimate anime experience. Built for performance. Designed for the future.</p>
+  </div>
+  <div class="bento-grid reveal">
+
+    <div class="bento-card span2">
+      <span class="bento-icon">📡</span>
+      <div class="bento-name">Anime Streaming Engine</div>
+      <div class="bento-desc">Blazing-fast multi-source streaming with adaptive bitrate, zero-buffer architecture, and smart CDN routing for flawless playback.</div>
+      <span class="bento-tag tag-blue">core</span>
+      <div class="bento-large-num">4K</div>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">🔍</span>
+      <div class="bento-name">Smart Search</div>
+      <div class="bento-desc">Fuzzy search with natural language queries across all sources simultaneously.</div>
+      <span class="bento-tag tag-cyan">instant</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">🤖</span>
+      <div class="bento-name">AI Recommendations</div>
+      <div class="bento-desc">Deep learning model trained on watch patterns, genre affinity, and mood vectors.</div>
+      <span class="bento-tag tag-purple">neural</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">📥</span>
+      <div class="bento-name">Download Manager</div>
+      <div class="bento-desc">Multi-threaded batch downloader with resume, queue management, and auto-naming.</div>
+      <span class="bento-tag tag-blue">parallel</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">⚡</span>
+      <div class="bento-name">Ultra Fast UI</div>
+      <div class="bento-desc">Sub-100ms UI response. GPU-accelerated rendering. Feels native everywhere.</div>
+      <span class="bento-tag tag-cyan">120fps</span>
+    </div>
+
+    <div class="bento-card span2">
+      <span class="bento-icon">🌐</span>
+      <div class="bento-name">Multi Source Scraping</div>
+      <div class="bento-desc">Aggregates dozens of public sources in real-time. Smart deduplication and source ranking. Always finds what you're looking for, even the obscure stuff.</div>
+      <span class="bento-tag tag-pink">live</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">📴</span>
+      <div class="bento-name">Offline Support</div>
+      <div class="bento-desc">Full offline playback with intelligent local cache management.</div>
+      <span class="bento-tag tag-blue">local</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">🖥️</span>
+      <div class="bento-name">Terminal Installer</div>
+      <div class="bento-desc">One command setup. Works on Windows, Linux, macOS out of the box.</div>
+      <span class="bento-tag tag-cyan">CLI</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">🎨</span>
+      <div class="bento-name">Custom Themes</div>
+      <div class="bento-desc">Fully themeable UI with CSS variable system and community theme support.</div>
+      <span class="bento-tag tag-purple">stylable</span>
+    </div>
+
+    <div class="bento-card span2">
+      <span class="bento-icon">🌍</span>
+      <div class="bento-name">Universal Anime Hub</div>
+      <div class="bento-desc">One platform, all your anime. Syncs across devices, tracks progress, manages lists, and connects with AniList/MAL. Your entire anime life in one window.</div>
+      <span class="bento-tag tag-blue">universal</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">💾</span>
+      <div class="bento-name">Local Caching</div>
+      <div class="bento-desc">Smart disk cache with LRU eviction and episode pre-fetch intelligence.</div>
+      <span class="bento-tag tag-cyan">fast</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">🔄</span>
+      <div class="bento-name">Media Sync</div>
+      <div class="bento-desc">Cross-device sync for watch progress, bookmarks, and preferences.</div>
+      <span class="bento-tag tag-purple">sync</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">🧩</span>
+      <div class="bento-name">Community Extensions</div>
+      <div class="bento-desc">Plugin ecosystem. Install community-built extensions in one click.</div>
+      <span class="bento-tag tag-pink">open</span>
+    </div>
+
+    <div class="bento-card">
+      <span class="bento-icon">🔓</span>
+      <div class="bento-name">Open Source</div>
+      <div class="bento-desc">Fully open infrastructure. Audit it, fork it, contribute, build on top of it.</div>
+      <span class="bento-tag tag-blue">MIT</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Process</div>
+    <h2 class="section-title">Up and Running in <span class="highlight">60 Seconds</span></h2>
+    <p class="section-desc">From zero to your full anime library in five steps. No complicated setup.</p>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="timeline-step">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="step-num">STEP 01</div>
+      <div class="step-title">Install AniTech</div>
+      <div class="step-desc">Run the one-liner install command in your terminal. Works on Windows, macOS, and Linux. No dependencies to manage.</div>
+      <div class="step-cmd-wrap">
+        <span class="step-cmd-prompt">PS&nbsp;~&gt;</span>
+        <span class="step-cmd-text" id="step-cmd-text">irm https://anitech.app/install | iex</span>
+        <button class="step-cmd-copy" id="step-copy-btn" onclick="copyStepCmd(this)">Copy</button>
+      </div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="step-num">STEP 02</div>
+      <div class="step-title">Run the Terminal Command</div>
+      <div class="step-desc">Launch with <code style="color:var(--cyan);font-family:'JetBrains Mono',monospace;">anitech start</code>. The engine boots in under 2 seconds, AI models load in the background.</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="step-num">STEP 03</div>
+      <div class="step-title">AniTech Fetches Sources</div>
+      <div class="step-desc">The multi-source engine automatically discovers and indexes publicly available sources, building a comprehensive catalogue in real-time.</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="step-num">STEP 04</div>
+      <div class="step-title">Build Your Library</div>
+      <div class="step-desc">Import from AniList/MAL or start fresh. AI analyzes your watch history and configures personalized recommendations instantly.</div>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="step-num">STEP 05</div>
+      <div class="step-title">Stream, Download, Manage</div>
+      <div class="step-desc">Your entire anime world — streaming, offline downloads, tracker sync, extensions, and AI recommendations — all in one futuristic interface.</div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- TERMINAL SECTION -->
+<section id="terminal-section">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Install</div>
+    <h2 class="section-title">One Command. <span class="highlight">Everything.</span></h2>
+    <p class="section-desc">Install AniTech directly from your terminal. Because you're a developer and you deserve better than clicking "Next" 14 times.</p>
+  </div>
+
+  <div class="terminal-window reveal">
+    <div class="terminal-header">
+      <div class="terminal-dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <span class="terminal-title-text">PowerShell — AniTech Installer</span>
+      <button class="copy-btn" id="copyBtn" onclick="copyCmd()">Copy</button>
+    </div>
+    <div class="terminal-body" id="terminal-body">
+      <div id="term-lines"></div>
+    </div>
+  </div>
+
+  <div class="platform-tabs reveal" style="margin-top:2rem;">
+    <div class="platform-tab active" onclick="switchPlatform('windows', this)">
+      <span>⊞</span> Windows
+    </div>
+    <div class="platform-tab" onclick="switchPlatform('linux', this)">
+      <span>🐧</span> Linux
+    </div>
+    <div class="platform-tab" onclick="switchPlatform('macos', this)">
+      <span></span> macOS
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Gallery</div>
+    <h2 class="section-title">Built to Be <span class="highlight">Beautiful</span></h2>
+    <p class="section-desc">Every pixel designed. Every interaction considered. This is what anime software should look like.</p>
+  </div>
+  <div class="gallery-grid reveal">
+
+    <div class="gallery-card large">
+      <img
+        src="https://raw.githubusercontent.com/SenkuDevX/AniTech/main/assets/screenshots/dashboard.png"
+        alt="Streaming Dashboard"
+        class="gallery-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      >
+      <div class="gallery-fallback" style="display:none">
+        <div class="gc-bg" style="background:linear-gradient(135deg,#000d1a,#001a33)"></div>
+        <div class="gc-content" style="position:relative;z-index:1;padding:1.5rem">
+          <div class="gc-label">STREAMING DASHBOARD</div>
+          <div class="gc-title">Your Library. Reimagined.</div>
+          <div style="margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;">
+            <div style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);border-radius:8px;padding:0.5rem;text-align:center;font-size:1.5rem">⚔️</div>
+            <div style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:0.5rem;text-align:center;font-size:1.5rem">🌊</div>
+            <div style="background:rgba(6,255,208,0.1);border:1px solid rgba(6,255,208,0.2);border-radius:8px;padding:0.5rem;text-align:center;font-size:1.5rem">💥</div>
+            <div style="background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.2);border-radius:8px;padding:0.5rem;text-align:center;font-size:1.5rem">🗡️</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-label">
+        <span class="gc-label">STREAMING DASHBOARD</span>
+        <span class="gc-title">Your Library. Reimagined.</span>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img
+        src="https://raw.githubusercontent.com/SenkuDevX/AniTech/main/assets/screenshots/ai.png"
+        alt="AI Recommendations"
+        class="gallery-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      >
+      <div class="gallery-fallback" style="display:none">
+        <div class="gc-bg" style="background:linear-gradient(135deg,#0a001a,#1a0033)"></div>
+        <div class="gc-content" style="position:relative;z-index:1;padding:1.5rem">
+          <div class="gc-label">AI ENGINE</div>
+          <div class="gc-title">Smart Recommendations</div>
+          <div style="margin-top:1rem;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:8px;padding:0.75rem;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#c4b5fd;margin-bottom:0.4rem">AI MATCH SCORE</div>
+            <div style="font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#c4b5fd;">97%</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-label">
+        <span class="gc-label">AI ENGINE</span>
+        <span class="gc-title">Smart Recommendations</span>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img
+        src="https://raw.githubusercontent.com/SenkuDevX/AniTech/main/assets/screenshots/terminal.png"
+        alt="Terminal UI"
+        class="gallery-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      >
+      <div class="gallery-fallback" style="display:none">
+        <div class="gc-bg" style="background:linear-gradient(135deg,#001a0d,#001a1a)"></div>
+        <div class="gc-content" style="position:relative;z-index:1;padding:1.5rem">
+          <div class="gc-label">TERMINAL UI</div>
+          <div class="gc-title">Hacker Mode</div>
+          <div style="margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:0.7rem;">
+            <div style="color:var(--cyan)">$ anitech search "vinland"</div>
+            <div style="color:#4ade80;margin-top:0.2rem">✓ Found 3 sources</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-label">
+        <span class="gc-label">TERMINAL UI</span>
+        <span class="gc-title">Hacker Mode</span>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img
+        src="https://raw.githubusercontent.com/SenkuDevX/AniTech/main/assets/screenshots/downloads.png"
+        alt="Download Queue"
+        class="gallery-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      >
+      <div class="gallery-fallback" style="display:none">
+        <div class="gc-bg" style="background:linear-gradient(135deg,#1a0010,#0d0020)"></div>
+        <div class="gc-content" style="position:relative;z-index:1;padding:1.5rem">
+          <div class="gc-label">DOWNLOAD QUEUE</div>
+          <div class="gc-title">Batch Downloads</div>
+          <div style="margin-top:1rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted);margin-bottom:0.2rem"><span>Attack on Titan S4</span><span style="color:var(--cyan)">94%</span></div>
+            <div style="height:4px;background:var(--glass-border);border-radius:2px;overflow:hidden"><div style="height:100%;width:94%;background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-label">
+        <span class="gc-label">DOWNLOAD QUEUE</span>
+        <span class="gc-title">Batch Downloads</span>
+      </div>
+    </div>
+
+    <div class="gallery-card">
+      <img
+        src="https://raw.githubusercontent.com/SenkuDevX/AniTech/main/assets/screenshots/stats.png"
+        alt="System Stats"
+        class="gallery-img"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      >
+      <div class="gallery-fallback" style="display:none">
+        <div class="gc-bg" style="background:linear-gradient(135deg,#001533,#001a1a)"></div>
+        <div class="gc-content" style="position:relative;z-index:1;padding:1.5rem">
+          <div class="gc-label">SYSTEM STATS</div>
+          <div class="gc-title">Ultra Low Footprint</div>
+          <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:0.5rem">
+            <div style="background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.15);border-radius:8px;padding:0.5rem;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--cyan)">48MB</div>
+              <div style="font-size:0.6rem;color:var(--muted)">RAM usage</div>
+            </div>
+            <div style="background:rgba(6,255,208,0.08);border:1px solid rgba(6,255,208,0.15);border-radius:8px;padding:0.5rem;text-align:center">
+              <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--cyan)">0.3%</div>
+              <div style="font-size:0.6rem;color:var(--muted)">CPU idle</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-label">
+        <span class="gc-label">SYSTEM STATS</span>
+        <span class="gc-title">Ultra Low Footprint</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- DISCLAIMER -->
+<section id="disclaimer">
+  <div class="disclaimer-card reveal">
+    <div class="disc-header">
+      <div class="disc-icon">⚠️</div>
+      <div>
+        <div class="disc-title">// DISCLAIMER</div>
+      </div>
+    </div>
+    <ul class="disc-items">
+      <li>AniTech uses publicly available sources and automated scraping technologies for indexing purposes.</li>
+      <li>Users are responsible for how they use the software and must comply with applicable laws in their jurisdiction.</li>
+      <li>This project is currently heavily AI-assisted / vibe-coded during rapid prototyping stages. The spirit of chaotic creation is intentional.</li>
+      <li>The platform will be fully rewritten, optimized, and manually reviewed as development progresses toward a stable release.</li>
+      <li>AniTech is intended as a technology, UI/UX, and software engineering project — a demonstration of what modern tooling can achieve.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="position:relative;z-index:1">
+    <div class="footer-logo">AniTech</div>
+    <p class="footer-by">Made with <span class="heart">♥</span> by Senku.</p>
+    <p class="footer-tagline">Built for anime fans, developers, and the future of media.</p>
+    <div class="footer-links">
+      <a href="https://github.com/SenkuDevX" target="_blank" rel="noopener noreferrer" class="footer-link" title="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="#" class="footer-link" title="Discord">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.053a19.903 19.903 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </a>
+    </div>
+    <div class="footer-legal">
+      <a href="/tos" class="footer-legal-link">Terms of Service</a>
+      <span class="footer-legal-sep">·</span>
+      <a href="/privacy" class="footer-legal-link">Privacy Policy</a>
+      <span class="footer-legal-sep">·</span>
+      <a href="/license" class="footer-legal-link">MIT License</a>
+    </div>
+    <div class="footer-bottom">
+      © 2026 AniTech · Open Source · MIT License · Made with chaos and caffeine
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── STEP CMD COPY ────────────────────────────────────────────────────────────
+function copyStepCmd(btn) {
+  const text = document.getElementById('step-cmd-text').textContent.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    }).catch(() => fallbackCopy(text, btn));
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = 'Copy', 2000);
+}
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('fade-out');
+    setTimeout(() => document.getElementById('loader').remove(), 700);
+  }, 2000);
+});
+
+// ─── CURSOR ───────────────────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+});
+function animRing() {
+  rx += (mx - rx - 18) * 0.15;
+  ry += (my - ry - 18) * 0.15;
+  ring.style.transform = `translate(${rx}px, ${ry}px)`;
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a, button, .bento-card, .gallery-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform += ' scale(1.5)';
+    ring.style.width = '50px'; ring.style.height = '50px';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width = '36px'; ring.style.height = '36px';
+  });
+});
+
+// ─── SCROLL PROGRESS ─────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const pct = (scrollY / (document.body.scrollHeight - innerHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── BENTO CARD MOUSE GLOW ───────────────────────────────────────────────────
+document.querySelectorAll('.bento-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+    const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+
+// ─── CANVAS PARTICLES ────────────────────────────────────────────────────────
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = innerWidth; canvas.height = innerHeight;
+window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; });
+
+const particles = [];
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 2 + 0.5,
+    color: ['rgba(0,212,255,', 'rgba(139,92,246,', 'rgba(6,255,208,'][Math.floor(Math.random() * 3)],
+    alpha: Math.random() * 0.5 + 0.1
+  });
+}
+
+// Grid lines
+function drawGrid() {
+  ctx.strokeStyle = 'rgba(0,212,255,0.03)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < canvas.width; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += 60) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+}
+
+function animCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawGrid();
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.alpha + ')';
+    ctx.fill();
+    // Glow
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + (p.alpha * 0.15) + ')';
+    ctx.fill();
+  });
+  // Connect nearby particles
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 100) {
+        ctx.strokeStyle = `rgba(0,212,255,${0.04 * (1 - d/100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animCanvas);
+}
+animCanvas();
+
+// ─── COUNTER ANIMATION ───────────────────────────────────────────────────────
+const counters = document.querySelectorAll('[data-target]');
+const countObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = target / 60;
+    const t = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.round(current) + (target > 10 ? '' : '');
+      if (current >= target) clearInterval(t);
+    }, 16);
+    countObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => countObserver.observe(c));
+
+// ─── TERMINAL ANIMATION ───────────────────────────────────────────────────────
+const platforms = {
+  windows: {
+    cmd: 'irm https://anitech.app/install | iex',
+    lines: [
+      { text: 'PS C:\\Users\\Senku> irm https://anitech.app/install | iex', cls: '' },
+      { text: '', cls: 't-out' },
+      { text: '  █████╗ ███╗  ██╗██╗████████╗███████╗ ██████╗██╗  ██╗', cls: 't-blue' },
+      { text: ' ██╔══██╗████╗ ██║██║╚══██╔══╝██╔════╝██╔════╝██║  ██║', cls: 't-blue' },
+      { text: ' ███████║██╔██╗██║██║   ██║   █████╗  ██║     ███████║', cls: 't-blue' },
+      { text: ' ██╔══██║██║╚████║██║   ██║   ██╔══╝  ██║     ██╔══██║', cls: 't-blue' },
+      { text: ' ██║  ██║██║ ╚███║██║   ██║   ███████╗╚██████╗██║  ██║', cls: 't-blue' },
+      { text: '', cls: '' },
+      { text: '[INFO] Initializing AniTech installer...', cls: 't-out' },
+      { text: '[INFO] Detecting system architecture: x64', cls: 't-out' },
+      { text: '[INFO] Checking .NET runtime...', cls: 't-out' },
+      { text: '[✓] .NET 8.0 found', cls: 't-success' },
+      { text: '[INFO] Downloading AniTech v1.0.0 (48.3 MB)...', cls: 't-out' },
+      { text: '[✓] Download complete', cls: 't-success' },
+      { text: '[INFO] Verifying package integrity (SHA256)...', cls: 't-out' },
+      { text: '[✓] Signature verified', cls: 't-success' },
+      { text: '[INFO] Installing core components...', cls: 't-out' },
+      { text: '[✓] Streaming engine installed', cls: 't-success' },
+      { text: '[✓] AI model loaded (offline-capable)', cls: 't-success' },
+      { text: '[✓] CLI tools registered', cls: 't-success' },
+      { text: '[✓] Desktop integration configured', cls: 't-success' },
+      { text: '', cls: '' },
+      { text: '[✓] AniTech installed successfully!', cls: 't-success' },
+      { text: '    Run `anitech start` to launch.', cls: 't-out' },
+      { text: '', cls: '' },
+      { text: 'PS C:\\Users\\Senku> _', cls: '' },
+    ]
+  },
+  linux: {
+    cmd: 'curl -fsSL https://anitech.app/install.sh | bash',
+    lines: [
+      { text: '$ curl -fsSL https://anitech.app/install.sh | bash', cls: '' },
+      { text: '[INFO] AniTech Linux Installer', cls: 't-out' },
+      { text: '[INFO] Detected: Ubuntu 24.04 LTS (x86_64)', cls: 't-out' },
+      { text: '[✓] Dependencies satisfied', cls: 't-success' },
+      { text: '[INFO] Downloading anitech-linux-x64.tar.gz...', cls: 't-out' },
+      { text: '[✓] Installation complete', cls: 't-success' },
+      { text: '    Run `anitech start` to launch.', cls: 't-out' },
+      { text: '$ _', cls: '' },
+    ]
+  },
+  macos: {
+    cmd: 'brew install anitech',
+    lines: [
+      { text: '$ brew install anitech', cls: '' },
+      { text: '==> Fetching anitech', cls: 't-out' },
+      { text: '==> Downloading https://anitech.app/releases/anitech-1.0.0.arm64_sonoma.bottle.tar.gz', cls: 't-out' },
+      { text: '==> Installing anitech', cls: 't-out' },
+      { text: '🍺  /opt/homebrew/Cellar/anitech/1.0.0: 47 files, 48.3MB', cls: 't-success' },
+      { text: '    Run `anitech start` to launch.', cls: 't-out' },
+      { text: '$ _', cls: '' },
+    ]
+  }
+};
+
+let currentPlatform = 'windows';
+let termInterval = null;
+
+function runTerminal(platform) {
+  const body = document.getElementById('term-lines');
+  const data = platforms[platform];
+  body.innerHTML = '';
+  if (termInterval) clearInterval(termInterval);
+  let i = 0;
+  termInterval = setInterval(() => {
+    if (i >= data.lines.length) { clearInterval(termInterval); return; }
+    const line = document.createElement('div');
+    line.className = 't-line ' + (data.lines[i].cls || '');
+    line.textContent = data.lines[i].text || '\u00a0';
+    body.appendChild(line);
+    body.scrollTop = body.scrollHeight;
+    i++;
+  }, 80);
+}
+
+function switchPlatform(p, el) {
+  currentPlatform = p;
+  document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  runTerminal(p);
+}
+
+function copyCmd() {
+  const cmd = platforms[currentPlatform].cmd;
+  navigator.clipboard.writeText(cmd).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+
+// Start terminal when in view
+const termObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { runTerminal('windows'); termObserver.unobserve(e.target); }
+  });
+}, { threshold: 0.3 });
+termObserver.observe(document.getElementById('terminal-section'));
+
+// ─── MOUSE REACTIVE GLOW (removed) ───────────────────────────────────────────
+
+// ─── NAVBAR SCROLL ────────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (scrollY > 80) {
+    nav.style.background = 'rgba(2,4,8,0.95)';
+  } else {
+    nav.style.background = 'rgba(2,4,8,0.7)';
+  }
+});
+
+// ─── PLAY BUTTON / VIDEO ─────────────────────────────────────────────────────
+const mainVideo = document.getElementById('mainVideo');
+const videoOverlay = document.getElementById('videoOverlay');
+const playBtn = document.getElementById('playBtn');
+
+function togglePlay() {
+  if (mainVideo.paused) {
+    mainVideo.play();
+    videoOverlay.classList.add('hidden');
+  } else {
+    mainVideo.pause();
+    videoOverlay.classList.remove('hidden');
+  }
+}
+
+playBtn.addEventListener('click', togglePlay);
+
+// clicking the video itself also toggles
+mainVideo.addEventListener('click', togglePlay);
+
+// if video ends, show overlay again
+mainVideo.addEventListener('ended', () => {
+  videoOverlay.classList.remove('hidden');
+});
+
+// if video fails to load (no file in repo yet), keep the overlay as-is
+mainVideo.addEventListener('error', () => {
+  videoOverlay.classList.remove('hidden');
+});
+
+// ─── GALLERY PARALLAX ────────────────────────────────────────────────────────
+document.querySelectorAll('.gallery-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const cx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+    const cy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+    card.style.transform = `translateY(-6px) scale(1.02) rotateY(${cx * 5}deg) rotateX(${-cy * 5}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+</body>
+</html>
